@@ -1,5 +1,5 @@
-
 <!DOCTYPE html>
+
 <html lang="ar" dir="rtl">
 
 <head>
@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 
 <meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+   content="width=device-width, initial-scale=1.0">
 
 <title>منصة طلبات تقنين ممتلكات الدولة</title>
 
@@ -26,19 +26,16 @@ body{
     color:#172033;
 }
 
-/* ================= HEADER ================= */
+/* =====================================================
+   HEADER
+===================================================== */
 
 header{
     background:#123b67;
     color:white;
-    padding:22px 20px;
+    padding:24px 20px;
     box-shadow:0 3px 12px rgba(0,0,0,.15);
     text-align:center;
-}
-
-.header-content{
-    max-width:1450px;
-    margin:auto;
 }
 
 header h1{
@@ -48,7 +45,9 @@ header h1{
     text-align:center;
 }
 
-/* ================= CONTAINER ================= */
+/* =====================================================
+   CONTAINER
+===================================================== */
 
 .container{
     max-width:1450px;
@@ -56,7 +55,9 @@ header h1{
     padding:20px;
 }
 
-/* ================= STATS ================= */
+/* =====================================================
+   STATISTICS
+===================================================== */
 
 .stats{
     display:grid;
@@ -95,7 +96,9 @@ header h1{
     margin-top:8px;
 }
 
-/* ================= TOOLBAR ================= */
+/* =====================================================
+   TOOLBAR
+===================================================== */
 
 .toolbar{
     background:white;
@@ -153,7 +156,9 @@ select:focus{
     border-color:#1769aa;
 }
 
-/* ================= BUTTON ================= */
+/* =====================================================
+   RESET BUTTON
+===================================================== */
 
 button{
     border:none;
@@ -169,34 +174,9 @@ button{
     color:#344054;
 }
 
-/* ================= LOADING ================= */
-
-.loading{
-    text-align:center;
-    padding:40px;
-    color:#1769aa;
-    font-weight:bold;
-}
-
-.loading-spinner{
-    width:35px;
-    height:35px;
-    border:4px solid #dce8f4;
-    border-top-color:#1769aa;
-    border-radius:50%;
-    animation:spin 1s linear infinite;
-    margin:0 auto 12px;
-}
-
-@keyframes spin{
-
-    to{
-        transform:rotate(360deg);
-    }
-
-}
-
-/* ================= TABLE ================= */
+/* =====================================================
+   TABLE
+===================================================== */
 
 .table-container{
     background:white;
@@ -208,7 +188,7 @@ button{
 table{
     width:100%;
     border-collapse:collapse;
-    min-width:850px;
+    min-width:900px;
 }
 
 thead th{
@@ -231,7 +211,9 @@ tbody tr:hover{
     background:#f8fbff;
 }
 
-/* ================= STATUS ================= */
+/* =====================================================
+   STATUS
+===================================================== */
 
 .status-badge{
     display:inline-block;
@@ -252,7 +234,38 @@ tbody tr:hover{
     color:#8a5600;
 }
 
-/* ================= EMPTY ================= */
+/* =====================================================
+   LOADING
+===================================================== */
+
+.loading{
+    text-align:center;
+    padding:45px;
+    color:#1769aa;
+    font-weight:bold;
+}
+
+.loading-spinner{
+    width:35px;
+    height:35px;
+    border:4px solid #dce8f4;
+    border-top-color:#1769aa;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:0 auto 12px;
+}
+
+@keyframes spin{
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+/* =====================================================
+   EMPTY
+===================================================== */
 
 .empty{
     text-align:center;
@@ -260,7 +273,9 @@ tbody tr:hover{
     color:#687386;
 }
 
-/* ================= ERROR ================= */
+/* =====================================================
+   ERROR
+===================================================== */
 
 .error-box{
     background:#fff1f0;
@@ -271,7 +286,9 @@ tbody tr:hover{
     text-align:center;
 }
 
-/* ================= MOBILE ================= */
+/* =====================================================
+   MOBILE
+===================================================== */
 
 @media(max-width:1000px){
 
@@ -296,7 +313,7 @@ tbody tr:hover{
     }
 
     header{
-        padding:16px;
+        padding:17px;
     }
 
     header h1{
@@ -309,37 +326,27 @@ tbody tr:hover{
 
 </head>
 
-
 <body>
 
-
 <!-- =====================================================
-     HEADER
+     عنوان الصفحة
 ===================================================== -->
 
 <header>
-
-<div class="header-content">
 
 <h1>
 منصة طلبات تقنين ممتلكات الدولة
 </h1>
 
-</div>
-
 </header>
-
-
 
 <div class="container">
 
-
 <!-- =====================================================
-     STATISTICS
+     الإحصائيات
 ===================================================== -->
 
 <div class="stats">
-
 
 <div
     class="stat-card active"
@@ -358,8 +365,6 @@ tbody tr:hover{
 
 </div>
 
-
-
 <div
     class="stat-card"
     data-filter="done"
@@ -376,8 +381,6 @@ tbody tr:hover{
 </div>
 
 </div>
-
-
 
 <div
     class="stat-card"
@@ -396,31 +399,24 @@ tbody tr:hover{
 
 </div>
 
-
 </div>
 
-
-
 <!-- =====================================================
-     FILTERS
+     أدوات البحث والفلاتر
 ===================================================== -->
 
 <div class="toolbar">
 
-
 <div class="search-box">
 
 <input
-    type="text"
-    id="searchInput"
-    placeholder="ابحث برقم الطلب أو الاسم أو التليفون...">
+ type="text"
+ id="searchInput"
+ placeholder="ابحث برقم الطلب أو الاسم أو التليفون أو المركز...">
 
 </div>
 
-
-
 <div class="filters">
-
 
 <div class="filter-item">
 
@@ -438,8 +434,6 @@ tbody tr:hover{
 
 </div>
 
-
-
 <div class="filter-item">
 
 <label>
@@ -456,8 +450,6 @@ tbody tr:hover{
 
 </div>
 
-
-
 <div class="filter-item">
 
 <label>
@@ -473,8 +465,6 @@ tbody tr:hover{
 </select>
 
 </div>
-
-
 
 <div class="filter-item">
 
@@ -500,26 +490,20 @@ tbody tr:hover{
 
 </div>
 
-
 </div>
 
-
-
 <button
-    class="reset-button"
-    onclick="resetFilters()">
+ class="reset-button"
+ onclick="resetFilters()">
 
 ↻ إعادة ضبط الفلاتر
 
 </button>
 
-
 </div>
 
-
-
 <!-- =====================================================
-     TABLE
+     الجدول
 ===================================================== -->
 
 <div class="table-container">
@@ -566,7 +550,6 @@ tbody tr:hover{
 
 </thead>
 
-
 <tbody id="requestsTable">
 
 <tr>
@@ -589,10 +572,7 @@ tbody tr:hover{
 
 </div>
 
-
 </div>
-
-
 
 <script>
 
@@ -600,85 +580,52 @@ tbody tr:hover{
    إعدادات GitHub
 ===================================================== */
 
+/*
+   Repository الخاص بالموقع:
+
+   https://hossam991144.github.io/TQNEN/
+
+   Owner:
+   hossam991144
+
+   Repository:
+   TQNEN
+
+   Folder:
+   data
+*/
+
+const GITHUB_OWNER = "hossam991144";
+
+const GITHUB_REPO = "TQNEN";
+
 const DATA_FOLDER = "data";
+
+
+/* =====================================================
+   البيانات
+===================================================== */
 
 let requests = [];
 
 
 /* =====================================================
-   معرفة Repository
-===================================================== */
-
-function getGitHubInfo(){
-
-    const hostname =
-        window.location.hostname;
-
-    if(
-        !hostname.endsWith("github.io")
-    ){
-
-        throw new Error(
-            "يجب تشغيل الموقع من GitHub Pages."
-        );
-
-    }
-
-    const owner =
-        hostname.split(".")[0];
-
-    const path =
-        window.location.pathname
-        .split("/")
-        .filter(
-            value =>
-            value.trim() !== ""
-        );
-
-    let repo;
-
-    if(
-        path.length === 0
-    ){
-
-        repo =
-            owner +
-            ".github.io";
-
-    }
-
-    else{
-
-        repo =
-            path[0];
-
-    }
-
-    return {
-        owner,
-        repo
-    };
-
-}
-
-
-/* =====================================================
-   الحصول على جميع ملفات Excel
+   قراءة ملفات Excel من GitHub
 ===================================================== */
 
 async function getExcelFiles(){
 
-    const info =
-        getGitHubInfo();
-
     const apiUrl =
-        `https://api.github.com/repos/${encodeURIComponent(info.owner)}/${encodeURIComponent(info.repo)}/contents/${encodeURIComponent(DATA_FOLDER)}`;
+        `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FOLDER}?t=${Date.now()}`;
+
 
     const response =
         await fetch(
             apiUrl,
             {
+                method:"GET",
                 cache:"no-store",
+
                 headers:{
                     "Accept":
                     "application/vnd.github+json"
@@ -686,67 +633,83 @@ async function getExcelFiles(){
             }
         );
 
+
     if(
         !response.ok
     ){
 
         throw new Error(
-            "تعذر الوصول إلى ملفات Excel."
+            "GitHub API Error: " +
+            response.status
         );
 
     }
+
 
     const files =
         await response.json();
 
-    const excelFiles =
-        files.filter(
-            file => {
-
-                if(
-                    file.type !== "file"
-                ){
-
-                    return false;
-
-                }
-
-                const name =
-                    String(
-                        file.name
-                    )
-                    .toLowerCase();
-
-                return (
-                    name.endsWith(".xlsx") ||
-                    name.endsWith(".xls")
-                );
-
-            }
-        );
 
     if(
-        excelFiles.length === 0
+        !Array.isArray(files)
     ){
 
         throw new Error(
-            "لا توجد ملفات Excel."
+            "مجلد data غير صحيح."
         );
 
     }
 
-    return excelFiles;
+
+    /*
+       أي ملف Excel مهما كان اسمه
+    */
+
+    return files.filter(
+        file => {
+
+            if(
+                file.type !== "file"
+            ){
+
+                return false;
+
+            }
+
+
+            const name =
+                String(
+                    file.name
+                )
+                .toLowerCase();
+
+
+            return (
+                name.endsWith(".xlsx") ||
+                name.endsWith(".xls")
+            );
+
+        }
+    );
 
 }
 
 
 /* =====================================================
-   استخراج تاريخ الملف
+   تاريخ الملف
 ===================================================== */
 
 function getDateFromFileName(
     fileName
 ){
+
+    /*
+       أمثلة:
+
+       25.8.2026
+       25-8-2026
+       25_8_2026
+    */
 
     const match =
         String(
@@ -756,20 +719,33 @@ function getDateFromFileName(
             /(\d{1,2})[.\-_](\d{1,2})[.\-_](\d{4})/
         );
 
-    if(!match){
+
+    if(
+        !match
+    ){
 
         return null;
 
     }
 
+
     const day =
-        Number(match[1]);
+        Number(
+            match[1]
+        );
+
 
     const month =
-        Number(match[2]);
+        Number(
+            match[2]
+        );
+
 
     const year =
-        Number(match[3]);
+        Number(
+            match[3]
+        );
+
 
     const date =
         new Date(
@@ -778,13 +754,19 @@ function getDateFromFileName(
             day
         );
 
-    return isNaN(
-        date.getTime()
-    )
-    ?
-    null
-    :
-    date;
+
+    if(
+        isNaN(
+            date.getTime()
+        )
+    ){
+
+        return null;
+
+    }
+
+
+    return date;
 
 }
 
@@ -797,7 +779,8 @@ function sortExcelFiles(
     files
 ){
 
-    return [...files].sort(
+    return [...files]
+    .sort(
         (a,b) => {
 
             const dateA =
@@ -805,10 +788,16 @@ function sortExcelFiles(
                     a.name
                 );
 
+
             const dateB =
                 getDateFromFileName(
                     b.name
                 );
+
+
+            /*
+               لو الملفين فيهم تاريخ
+            */
 
             if(
                 dateA &&
@@ -819,6 +808,12 @@ function sortExcelFiles(
 
             }
 
+
+            /*
+               الملف الذي ليس له تاريخ
+               يوضع بعد الملفات المؤرخة
+            */
+
             if(
                 dateA &&
                 !dateB
@@ -827,6 +822,7 @@ function sortExcelFiles(
                 return -1;
 
             }
+
 
             if(
                 !dateA &&
@@ -837,13 +833,17 @@ function sortExcelFiles(
 
             }
 
+
+            /*
+               لو مفيش تاريخ
+               ترتيب أبجدي
+            */
+
             return String(
                 a.name
             )
             .localeCompare(
-                String(
-                    b.name
-                ),
+                String(b.name),
                 "ar"
             );
 
@@ -863,26 +863,29 @@ async function readExcelFile(
 
     const response =
         await fetch(
-            file.download_url +
-            "?v=" +
-            Date.now(),
+            `${file.download_url}?v=${Date.now()}`,
             {
+                method:"GET",
                 cache:"no-store"
             }
         );
+
 
     if(
         !response.ok
     ){
 
         throw new Error(
-            "تعذر تحميل الملف."
+            "تعذر تحميل الملف: " +
+            file.name
         );
 
     }
 
+
     const arrayBuffer =
         await response.arrayBuffer();
+
 
     const workbook =
         XLSX.read(
@@ -893,18 +896,31 @@ async function readExcelFile(
             }
         );
 
+
+    /*
+       لو الملف فاضي
+    */
+
     if(
-        !workbook.SheetNames.length
+        !workbook.SheetNames ||
+        workbook.SheetNames.length === 0
     ){
 
         return [];
 
     }
 
+
+    /*
+       اسم Sheet غير مهم.
+       نقرأ أول Sheet.
+    */
+
     const sheet =
         workbook.Sheets[
             workbook.SheetNames[0]
         ];
+
 
     return XLSX.utils.sheet_to_json(
         sheet,
@@ -922,8 +938,15 @@ async function readExcelFile(
 ===================================================== */
 
 /*
-   فقط كلمة "تم" تعتبر تمت.
-   أي شيء آخر = لم تتم.
+   القاعدة:
+
+   "تم" فقط
+   =
+   تمت
+
+   أي شيء آخر
+   =
+   لم تتم
 */
 
 function normalizeStatus(
@@ -936,6 +959,7 @@ function normalizeStatus(
         )
         .trim();
 
+
     if(
         status === "تم"
     ){
@@ -944,13 +968,14 @@ function normalizeStatus(
 
     }
 
+
     return "لم تتم";
 
 }
 
 
 /* =====================================================
-   قراءة قيمة من Excel
+   قراءة قيمة من الصف
 ===================================================== */
 
 function getValue(
@@ -975,13 +1000,14 @@ function getValue(
 
     }
 
+
     return "";
 
 }
 
 
 /* =====================================================
-   تحويل الصف
+   تحويل صف Excel
 ===================================================== */
 
 function convertRowToRequest(
@@ -989,6 +1015,10 @@ function convertRowToRequest(
     fileName,
     rowIndex
 ){
+
+    /*
+       رقم الطلب
+    */
 
     const id =
         String(
@@ -1005,6 +1035,14 @@ function convertRowToRequest(
         )
         .trim();
 
+
+    /*
+       رقم الطلب هو المفتاح الأساسي.
+
+       لو موجود في ملفين:
+       الملف الأحدث يستبدل القديم.
+    */
+
     const uniqueKey =
         id !== ""
         ?
@@ -1012,17 +1050,23 @@ function convertRowToRequest(
         :
         `NO_ID_${fileName}_${rowIndex}`;
 
+
     return {
 
         uniqueKey:
 
+
             uniqueKey,
+
 
         id:
 
+
             id,
 
+
         name:
+
 
             String(
                 getValue(
@@ -1036,7 +1080,9 @@ function convertRowToRequest(
             )
             .trim(),
 
+
         phone:
+
 
             String(
                 getValue(
@@ -1052,7 +1098,9 @@ function convertRowToRequest(
             )
             .trim(),
 
+
         governorate:
+
 
             String(
                 getValue(
@@ -1064,7 +1112,9 @@ function convertRowToRequest(
             )
             .trim(),
 
+
         center:
+
 
             String(
                 getValue(
@@ -1078,7 +1128,9 @@ function convertRowToRequest(
             )
             .trim(),
 
+
         village:
+
 
             String(
                 getValue(
@@ -1092,7 +1144,9 @@ function convertRowToRequest(
             )
             .trim(),
 
+
         status:
+
 
             normalizeStatus(
                 getValue(
@@ -1103,7 +1157,9 @@ function convertRowToRequest(
                 )
             ),
 
+
         executionDate:
+
 
             String(
                 getValue(
@@ -1116,7 +1172,9 @@ function convertRowToRequest(
             )
             .trim(),
 
+
         sourceFile:
+
 
             fileName
 
@@ -1126,7 +1184,7 @@ function convertRowToRequest(
 
 
 /* =====================================================
-   تحميل جميع الملفات
+   تحميل جميع ملفات Excel
 ===================================================== */
 
 async function loadAllExcelFiles(){
@@ -1136,73 +1194,144 @@ async function loadAllExcelFiles(){
             "requestsTable"
         );
 
+
     try{
+
+        /*
+           الحصول على الملفات
+        */
 
         let files =
             await getExcelFiles();
+
+
+        /*
+           ترتيبها من الأقدم للأحدث
+        */
 
         files =
             sortExcelFiles(
                 files
             );
 
+
+        /*
+           Map لمنع التكرار
+        */
+
         const requestMap =
             new Map();
 
+
         /*
-           الملف الأحدث يحل محل القديم
+           قراءة كل ملف
         */
 
         for(
             const file of files
         ){
 
-            const rows =
-                await readExcelFile(
-                    file
-                );
+            try{
 
-            rows.forEach(
-                (
-                    row,
-                    index
-                ) => {
-
-                    const request =
-                        convertRowToRequest(
-                            row,
-                            file.name,
-                            index
-                        );
-
-                    requestMap.set(
-                        request.uniqueKey,
-                        request
+                const rows =
+                    await readExcelFile(
+                        file
                     );
 
-                }
-            );
+
+                rows.forEach(
+                    (
+                        row,
+                        index
+                    ) => {
+
+                        const request =
+                            convertRowToRequest(
+                                row,
+                                file.name,
+                                index
+                            );
+
+
+                        /*
+                           لأن الملفات مرتبة
+                           من الأقدم للأحدث،
+
+                           آخر ملف لنفس رقم الطلب
+                           سيحل محل القديم.
+                        */
+
+                        requestMap.set(
+                            request.uniqueKey,
+                            request
+                        );
+
+                    }
+                );
+
+            }
+
+            catch(fileError){
+
+                /*
+                   لو ملف واحد فيه مشكلة
+                   لا نوقف باقي الملفات.
+                */
+
+                console.error(
+                    file.name,
+                    fileError
+                );
+
+            }
 
         }
+
+
+        /*
+           تحويل Map إلى Array
+        */
 
         requests =
             Array.from(
                 requestMap.values()
             );
 
+
+        /*
+           ترتيب الطلبات
+        */
+
         requests.sort(
-            (a,b) =>
-            String(a.id)
-            .localeCompare(
-                String(b.id),
-                "ar",
-                {
-                    numeric:true
-                }
-            )
+            (a,b) => {
+
+                return String(
+                    a.id
+                )
+                .localeCompare(
+                    String(
+                        b.id
+                    ),
+                    "ar",
+                    {
+                        numeric:true
+                    }
+                );
+
+            }
         );
 
+
+        /*
+           إنشاء الفلاتر
+        */
+
         populateAllFilters();
+
+
+        /*
+           عرض البيانات
+        */
 
         renderRequests();
 
@@ -1214,6 +1343,11 @@ async function loadAllExcelFiles(){
             error
         );
 
+
+        /*
+           رسالة بسيطة للمستخدم فقط
+        */
+
         table.innerHTML = `
 
         <tr>
@@ -1223,7 +1357,7 @@ async function loadAllExcelFiles(){
 
             <div class="error-box">
 
-                ⚠️ تعذر تحميل البيانات
+                لا توجد بيانات متاحة حاليًا.
 
             </div>
 
@@ -1239,7 +1373,7 @@ async function loadAllExcelFiles(){
 
 
 /* =====================================================
-   ترتيب القيم
+   قيم Unique
 ===================================================== */
 
 function uniqueSorted(
@@ -1255,7 +1389,8 @@ function uniqueSorted(
                 value =>
                 String(
                     value ?? ""
-                ).trim()
+                )
+                .trim()
             )
             .filter(
                 value =>
@@ -1287,8 +1422,10 @@ function populateGovernorates(){
             "governorateFilter"
         );
 
+
     const current =
         select.value;
+
 
     const values =
         uniqueSorted(
@@ -1298,6 +1435,7 @@ function populateGovernorates(){
             )
         );
 
+
     select.innerHTML = `
 
         <option value="">
@@ -1305,6 +1443,7 @@ function populateGovernorates(){
         </option>
 
     `;
+
 
     values.forEach(
         value => {
@@ -1314,11 +1453,14 @@ function populateGovernorates(){
                     "option"
                 );
 
+
             option.value =
                 value;
 
+
             option.textContent =
                 value;
+
 
             select.appendChild(
                 option
@@ -1327,8 +1469,11 @@ function populateGovernorates(){
         }
     );
 
+
     if(
-        values.includes(current)
+        values.includes(
+            current
+        )
     ){
 
         select.value =
@@ -1352,6 +1497,7 @@ function populateCenters(){
         )
         .value;
 
+
     const current =
         document
         .getElementById(
@@ -1359,8 +1505,10 @@ function populateCenters(){
         )
         .value;
 
+
     let data =
         requests;
+
 
     if(
         governorate
@@ -1375,6 +1523,7 @@ function populateCenters(){
 
     }
 
+
     const values =
         uniqueSorted(
             data.map(
@@ -1383,11 +1532,13 @@ function populateCenters(){
             )
         );
 
+
     const select =
         document
         .getElementById(
             "centerFilter"
         );
+
 
     select.innerHTML = `
 
@@ -1397,6 +1548,7 @@ function populateCenters(){
 
     `;
 
+
     values.forEach(
         value => {
 
@@ -1405,11 +1557,14 @@ function populateCenters(){
                     "option"
                 );
 
+
             option.value =
                 value;
 
+
             option.textContent =
                 value;
+
 
             select.appendChild(
                 option
@@ -1418,8 +1573,11 @@ function populateCenters(){
         }
     );
 
+
     if(
-        values.includes(current)
+        values.includes(
+            current
+        )
     ){
 
         select.value =
@@ -1431,7 +1589,7 @@ function populateCenters(){
 
 
 /* =====================================================
-   القرى
+   الشياخات والقرى
 ===================================================== */
 
 function populateVillages(){
@@ -1443,12 +1601,14 @@ function populateVillages(){
         )
         .value;
 
+
     const center =
         document
         .getElementById(
             "centerFilter"
         )
         .value;
+
 
     const current =
         document
@@ -1457,8 +1617,10 @@ function populateVillages(){
         )
         .value;
 
+
     let data =
         requests;
+
 
     if(
         governorate
@@ -1472,6 +1634,7 @@ function populateVillages(){
             );
 
     }
+
 
     if(
         center
@@ -1486,6 +1649,7 @@ function populateVillages(){
 
     }
 
+
     const values =
         uniqueSorted(
             data.map(
@@ -1494,11 +1658,13 @@ function populateVillages(){
             )
         );
 
+
     const select =
         document
         .getElementById(
             "villageFilter"
         );
+
 
     select.innerHTML = `
 
@@ -1508,6 +1674,7 @@ function populateVillages(){
 
     `;
 
+
     values.forEach(
         value => {
 
@@ -1516,11 +1683,14 @@ function populateVillages(){
                     "option"
                 );
 
+
             option.value =
                 value;
 
+
             option.textContent =
                 value;
+
 
             select.appendChild(
                 option
@@ -1529,8 +1699,11 @@ function populateVillages(){
         }
     );
 
+
     if(
-        values.includes(current)
+        values.includes(
+            current
+        )
     ){
 
         select.value =
@@ -1542,7 +1715,7 @@ function populateVillages(){
 
 
 /* =====================================================
-   بناء الفلاتر
+   كل الفلاتر
 ===================================================== */
 
 function populateAllFilters(){
@@ -1557,7 +1730,7 @@ function populateAllFilters(){
 
 
 /* =====================================================
-   المحافظة
+   تغيير المحافظة
 ===================================================== */
 
 document
@@ -1568,17 +1741,23 @@ document
     "change",
     function(){
 
+        /*
+           تصفير المركز والقرية
+        */
+
         document
         .getElementById(
             "centerFilter"
         )
         .value = "";
 
+
         document
         .getElementById(
             "villageFilter"
         )
         .value = "";
+
 
         populateCenters();
 
@@ -1591,7 +1770,7 @@ document
 
 
 /* =====================================================
-   المركز
+   تغيير المركز
 ===================================================== */
 
 document
@@ -1608,6 +1787,7 @@ document
         )
         .value = "";
 
+
         populateVillages();
 
         renderRequests();
@@ -1617,7 +1797,7 @@ document
 
 
 /* =====================================================
-   القرية
+   تغيير الشياخة
 ===================================================== */
 
 document
@@ -1635,7 +1815,7 @@ document
 
 
 /* =====================================================
-   الحالة
+   تغيير الحالة
 ===================================================== */
 
 document
@@ -1673,7 +1853,7 @@ document
 
 
 /* =====================================================
-   فلتر الكروت
+   اختيار كارت الحالة
 ===================================================== */
 
 function setStatusFilter(
@@ -1681,15 +1861,18 @@ function setStatusFilter(
 ){
 
     const select =
-        document.getElementById(
+        document
+        .getElementById(
             "statusFilter"
         );
+
 
     if(
         filter === "all"
     ){
 
-        select.value = "";
+        select.value =
+            "";
 
     }
 
@@ -1697,7 +1880,8 @@ function setStatusFilter(
         filter === "done"
     ){
 
-        select.value = "done";
+        select.value =
+            "done";
 
     }
 
@@ -1705,9 +1889,11 @@ function setStatusFilter(
         filter === "pending"
     ){
 
-        select.value = "pending";
+        select.value =
+            "pending";
 
     }
+
 
     updateStatusCards();
 
@@ -1729,6 +1915,7 @@ function updateStatusCards(){
         )
         .value;
 
+
     document
     .querySelectorAll(
         ".stat-card"
@@ -1739,6 +1926,7 @@ function updateStatusCards(){
             "active"
         )
     );
+
 
     if(
         value === ""
@@ -1753,6 +1941,7 @@ function updateStatusCards(){
 
     }
 
+
     else if(
         value === "done"
     ){
@@ -1766,6 +1955,7 @@ function updateStatusCards(){
 
     }
 
+
     else if(
         value === "pending"
     ){
@@ -1778,53 +1968,6 @@ function updateStatusCards(){
         .add("active");
 
     }
-
-}
-
-
-/* =====================================================
-   إعادة الضبط
-===================================================== */
-
-function resetFilters(){
-
-    document
-    .getElementById(
-        "searchInput"
-    )
-    .value = "";
-
-    document
-    .getElementById(
-        "governorateFilter"
-    )
-    .value = "";
-
-    document
-    .getElementById(
-        "centerFilter"
-    )
-    .value = "";
-
-    document
-    .getElementById(
-        "villageFilter"
-    )
-    .value = "";
-
-    document
-    .getElementById(
-        "statusFilter"
-    )
-    .value = "";
-
-    populateCenters();
-
-    populateVillages();
-
-    updateStatusCards();
-
-    renderRequests();
 
 }
 
@@ -1846,6 +1989,7 @@ function matchesSearch(
         .trim()
         .toLowerCase();
 
+
     if(
         !search
     ){
@@ -1853,6 +1997,7 @@ function matchesSearch(
         return true;
 
     }
+
 
     const text = [
 
@@ -1876,6 +2021,7 @@ function matchesSearch(
     .join(" ")
     .toLowerCase();
 
+
     return text.includes(
         search
     );
@@ -1884,14 +2030,10 @@ function matchesSearch(
 
 
 /* =====================================================
-   عرض الطلبات
+   الفلاتر الأساسية
 ===================================================== */
 
-function renderRequests(){
-
-    /*
-       الحصول على الفلاتر الحالية
-    */
+function getFilteredRequests(){
 
     const governorate =
         document
@@ -1900,6 +2042,7 @@ function renderRequests(){
         )
         .value;
 
+
     const center =
         document
         .getElementById(
@@ -1907,12 +2050,14 @@ function renderRequests(){
         )
         .value;
 
+
     const village =
         document
         .getElementById(
             "villageFilter"
         )
         .value;
+
 
     const status =
         document
@@ -1922,82 +2067,115 @@ function renderRequests(){
         .value;
 
 
-    /*
-       فلترة البيانات
-    */
+    return requests.filter(
+        request => {
 
-    const filtered =
-        requests.filter(
-            request => {
+            /*
+               البحث
+            */
 
-                if(
-                    !matchesSearch(
-                        request
-                    )
-                ){
+            if(
+                !matchesSearch(
+                    request
+                )
+            ){
 
-                    return false;
-
-                }
-
-                if(
-                    governorate &&
-                    request.governorate !==
-                    governorate
-                ){
-
-                    return false;
-
-                }
-
-                if(
-                    center &&
-                    request.center !==
-                    center
-                ){
-
-                    return false;
-
-                }
-
-                if(
-                    village &&
-                    request.village !==
-                    village
-                ){
-
-                    return false;
-
-                }
-
-                if(
-                    status === "done" &&
-                    request.status !==
-                    "تمت"
-                ){
-
-                    return false;
-
-                }
-
-                if(
-                    status === "pending" &&
-                    request.status !==
-                    "لم تتم"
-                ){
-
-                    return false;
-
-                }
-
-                return true;
+                return false;
 
             }
-        );
+
+
+            /*
+               المحافظة
+            */
+
+            if(
+                governorate &&
+                request.governorate !==
+                governorate
+            ){
+
+                return false;
+
+            }
+
+
+            /*
+               المركز
+            */
+
+            if(
+                center &&
+                request.center !==
+                center
+            ){
+
+                return false;
+
+            }
+
+
+            /*
+               الشياخة
+            */
+
+            if(
+                village &&
+                request.village !==
+                village
+            ){
+
+                return false;
+
+            }
+
+
+            /*
+               الحالة
+            */
+
+            if(
+                status === "done" &&
+                request.status !==
+                "تمت"
+            ){
+
+                return false;
+
+            }
+
+
+            if(
+                status === "pending" &&
+                request.status !==
+                "لم تتم"
+            ){
+
+                return false;
+
+            }
+
+
+            return true;
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   عرض البيانات
+===================================================== */
+
+function renderRequests(){
+
+    const filtered =
+        getFilteredRequests();
 
 
     /*
-       تحديث العدادات حسب الفلاتر
+       تحديث العدادات
     */
 
     updateCounters(
@@ -2042,7 +2220,7 @@ function renderRequests(){
 
 
     /*
-       إنشاء الجدول
+       إنشاء الصفوف
     */
 
     table.innerHTML =
@@ -2057,6 +2235,7 @@ function renderRequests(){
                     :
                     "status-pending";
 
+
                 return `
 
                 <tr>
@@ -2067,11 +2246,13 @@ function renderRequests(){
                         )}
                     </td>
 
+
                     <td>
                         ${escapeHTML(
                             request.name
                         )}
                     </td>
+
 
                     <td>
                         ${escapeHTML(
@@ -2079,11 +2260,13 @@ function renderRequests(){
                         )}
                     </td>
 
+
                     <td>
                         ${escapeHTML(
                             request.governorate
                         )}
                     </td>
+
 
                     <td>
                         ${escapeHTML(
@@ -2091,11 +2274,13 @@ function renderRequests(){
                         )}
                     </td>
 
+
                     <td>
                         ${escapeHTML(
                             request.village
                         )}
                     </td>
+
 
                     <td>
 
@@ -2109,6 +2294,7 @@ function renderRequests(){
                         </span>
 
                     </td>
+
 
                     <td>
 
@@ -2136,15 +2322,16 @@ function renderRequests(){
 
 
 /* =====================================================
-   تحديث العدادات حسب الفلاتر
+   تحديث العدادات
 ===================================================== */
 
 function updateCounters(
-    data = requests
+    data
 ){
 
     const total =
         data.length;
+
 
     const done =
         data.filter(
@@ -2153,6 +2340,7 @@ function updateCounters(
             "تمت"
         )
         .length;
+
 
     const pending =
         data.filter(
@@ -2190,7 +2378,59 @@ function updateCounters(
 
 
 /* =====================================================
-   حماية HTML
+   إعادة ضبط
+===================================================== */
+
+function resetFilters(){
+
+    document
+    .getElementById(
+        "searchInput"
+    )
+    .value = "";
+
+
+    document
+    .getElementById(
+        "governorateFilter"
+    )
+    .value = "";
+
+
+    document
+    .getElementById(
+        "centerFilter"
+    )
+    .value = "";
+
+
+    document
+    .getElementById(
+        "villageFilter"
+    )
+    .value = "";
+
+
+    document
+    .getElementById(
+        "statusFilter"
+    )
+    .value = "";
+
+
+    populateCenters();
+
+    populateVillages();
+
+    updateStatusCards();
+
+    renderRequests();
+
+}
+
+
+/* =====================================================
+   حماية النصوص
 ===================================================== */
 
 function escapeHTML(
@@ -2221,7 +2461,7 @@ function escapeHTML(
 
 
 /* =====================================================
-   تشغيل النظام
+   تشغيل الموقع
 ===================================================== */
 
 loadAllExcelFiles();
@@ -2232,3 +2472,17 @@ loadAllExcelFiles();
 
 </html>
 ```
+
+**مهم جدًا:** داخل GitHub عندك لازم يكون المسار بالضبط:
+
+`TQNEN → data → ملفات Excel`
+
+وبعد رفع الملف إلى `data`، اعمل **Refresh للموقع**. الكود سيقرأ الملفات الموجودة في المجلد تلقائيًا، ولا يهم اسم الملف.
+
+ولو عندك مثلًا:
+
+`البحيرة 25.8.2026.xlsx`
+`البحيرة 26.8.2026.xlsx`
+`طلبات جديدة.xlsx`
+
+كلهم هيتقروا.
