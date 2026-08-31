@@ -56,6 +56,44 @@ header h1{
 }
 
 /* =====================================================
+   TOP BAR
+===================================================== */
+
+.top-bar{
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+/* =====================================================
+   REFRESH BUTTON
+===================================================== */
+
+.refresh-button{
+    background:#123b67;
+    color:white;
+    padding:11px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.refresh-button:hover{
+    background:#0d2e50;
+    transform:translateY(-1px);
+}
+
+.refresh-button:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+    transform:none;
+}
+
+/* =====================================================
    STATISTICS
 ===================================================== */
 
@@ -157,21 +195,18 @@ select:focus{
 }
 
 /* =====================================================
-   RESET BUTTON
+   RESET
 ===================================================== */
-
-button{
-    border:none;
-    padding:11px 16px;
-    border-radius:10px;
-    cursor:pointer;
-    font-weight:bold;
-}
 
 .reset-button{
     margin-top:12px;
     background:#eef2f6;
     color:#344054;
+    border:none;
+    padding:11px 16px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
 }
 
 /* =====================================================
@@ -320,6 +355,10 @@ tbody tr:hover{
         font-size:22px;
     }
 
+    .top-bar{
+        justify-content:center;
+    }
+
 }
 
 </style>
@@ -329,7 +368,7 @@ tbody tr:hover{
 <body>
 
 <!-- =====================================================
-     عنوان الصفحة
+     HEADER
 ===================================================== -->
 
 <header>
@@ -343,7 +382,24 @@ tbody tr:hover{
 <div class="container">
 
 <!-- =====================================================
-     الإحصائيات
+     REFRESH
+===================================================== -->
+
+<div class="top-bar">
+
+<button
+ id="refreshButton"
+ class="refresh-button"
+ onclick="refreshData()">
+
+🔄 تحديث البيانات
+
+</button>
+
+</div>
+
+<!-- =====================================================
+     STATISTICS
 ===================================================== -->
 
 <div class="stats">
@@ -402,7 +458,7 @@ tbody tr:hover{
 </div>
 
 <!-- =====================================================
-     أدوات البحث والفلاتر
+     SEARCH + FILTERS
 ===================================================== -->
 
 <div class="toolbar">
@@ -503,7 +559,7 @@ tbody tr:hover{
 </div>
 
 <!-- =====================================================
-     الجدول
+     TABLE
 ===================================================== -->
 
 <div class="table-container">
@@ -580,21 +636,6 @@ tbody tr:hover{
    إعدادات GitHub
 ===================================================== */
 
-/*
-   Repository الخاص بالموقع:
-
-   https://hossam991144.github.io/TQNEN/
-
-   Owner:
-   hossam991144
-
-   Repository:
-   TQNEN
-
-   Folder:
-   data
-*/
-
 const GITHUB_OWNER = "hossam991144";
 
 const GITHUB_REPO = "TQNEN";
@@ -610,7 +651,7 @@ let requests = [];
 
 
 /* =====================================================
-   قراءة ملفات Excel من GitHub
+   الحصول على ملفات Excel
 ===================================================== */
 
 async function getExcelFiles(){
@@ -639,8 +680,7 @@ async function getExcelFiles(){
     ){
 
         throw new Error(
-            "GitHub API Error: " +
-            response.status
+            "GitHub API Error"
         );
 
     }
@@ -655,7 +695,7 @@ async function getExcelFiles(){
     ){
 
         throw new Error(
-            "مجلد data غير صحيح."
+            "Invalid data folder"
         );
 
     }
@@ -704,7 +744,7 @@ function getDateFromFileName(
 ){
 
     /*
-       أمثلة:
+       يقبل:
 
        25.8.2026
        25-8-2026
@@ -796,7 +836,7 @@ function sortExcelFiles(
 
 
             /*
-               لو الملفين فيهم تاريخ
+               لو الاثنين فيهم تاريخ
             */
 
             if(
@@ -810,8 +850,8 @@ function sortExcelFiles(
 
 
             /*
-               الملف الذي ليس له تاريخ
-               يوضع بعد الملفات المؤرخة
+               ملف بدون تاريخ
+               يعتبر أحدث
             */
 
             if(
@@ -835,15 +875,16 @@ function sortExcelFiles(
 
 
             /*
-               لو مفيش تاريخ
-               ترتيب أبجدي
+               الاثنين بدون تاريخ
             */
 
             return String(
                 a.name
             )
             .localeCompare(
-                String(b.name),
+                String(
+                    b.name
+                ),
                 "ar"
             );
 
@@ -854,7 +895,7 @@ function sortExcelFiles(
 
 
 /* =====================================================
-   قراءة ملف Excel
+   قراءة Excel
 ===================================================== */
 
 async function readExcelFile(
@@ -876,8 +917,7 @@ async function readExcelFile(
     ){
 
         throw new Error(
-            "تعذر تحميل الملف: " +
-            file.name
+            "Excel download error"
         );
 
     }
@@ -897,10 +937,6 @@ async function readExcelFile(
         );
 
 
-    /*
-       لو الملف فاضي
-    */
-
     if(
         !workbook.SheetNames ||
         workbook.SheetNames.length === 0
@@ -912,18 +948,17 @@ async function readExcelFile(
 
 
     /*
-       اسم Sheet غير مهم.
-       نقرأ أول Sheet.
+       اسم الشيت غير مهم
     */
 
-    const sheet =
+    const worksheet =
         workbook.Sheets[
             workbook.SheetNames[0]
         ];
 
 
     return XLSX.utils.sheet_to_json(
-        sheet,
+        worksheet,
         {
             defval:"",
             raw:false
@@ -937,18 +972,6 @@ async function readExcelFile(
    الحالة
 ===================================================== */
 
-/*
-   القاعدة:
-
-   "تم" فقط
-   =
-   تمت
-
-   أي شيء آخر
-   =
-   لم تتم
-*/
-
 function normalizeStatus(
     value
 ){
@@ -960,6 +983,11 @@ function normalizeStatus(
         .trim();
 
 
+    /*
+       فقط "تم"
+       تعتبر تمت.
+    */
+
     if(
         status === "تم"
     ){
@@ -969,13 +997,17 @@ function normalizeStatus(
     }
 
 
+    /*
+       أي قيمة أخرى
+    */
+
     return "لم تتم";
 
 }
 
 
 /* =====================================================
-   قراءة قيمة من الصف
+   قراءة قيمة من Excel
 ===================================================== */
 
 function getValue(
@@ -1007,7 +1039,7 @@ function getValue(
 
 
 /* =====================================================
-   تحويل صف Excel
+   تحويل الصف
 ===================================================== */
 
 function convertRowToRequest(
@@ -1015,10 +1047,6 @@ function convertRowToRequest(
     fileName,
     rowIndex
 ){
-
-    /*
-       رقم الطلب
-    */
 
     const id =
         String(
@@ -1037,10 +1065,10 @@ function convertRowToRequest(
 
 
     /*
-       رقم الطلب هو المفتاح الأساسي.
+       رقم الطلب هو المفتاح.
 
-       لو موجود في ملفين:
-       الملف الأحدث يستبدل القديم.
+       نفس الرقم في ملف أحدث
+       يستبدل الملف القديم.
     */
 
     const uniqueKey =
@@ -1184,7 +1212,7 @@ function convertRowToRequest(
 
 
 /* =====================================================
-   تحميل جميع ملفات Excel
+   تحميل البيانات
 ===================================================== */
 
 async function loadAllExcelFiles(){
@@ -1197,16 +1225,12 @@ async function loadAllExcelFiles(){
 
     try{
 
-        /*
-           الحصول على الملفات
-        */
-
         let files =
             await getExcelFiles();
 
 
         /*
-           ترتيبها من الأقدم للأحدث
+           ترتيب الملفات من الأقدم للأحدث
         */
 
         files =
@@ -1216,7 +1240,7 @@ async function loadAllExcelFiles(){
 
 
         /*
-           Map لمنع التكرار
+           Map لمنع تكرار رقم الطلب
         */
 
         const requestMap =
@@ -1224,7 +1248,7 @@ async function loadAllExcelFiles(){
 
 
         /*
-           قراءة كل ملف
+           قراءة جميع الملفات
         */
 
         for(
@@ -1254,11 +1278,7 @@ async function loadAllExcelFiles(){
 
 
                         /*
-                           لأن الملفات مرتبة
-                           من الأقدم للأحدث،
-
-                           آخر ملف لنفس رقم الطلب
-                           سيحل محل القديم.
+                           آخر ملف يفوز
                         */
 
                         requestMap.set(
@@ -1289,7 +1309,7 @@ async function loadAllExcelFiles(){
 
 
         /*
-           تحويل Map إلى Array
+           تحويل البيانات
         */
 
         requests =
@@ -1299,7 +1319,7 @@ async function loadAllExcelFiles(){
 
 
         /*
-           ترتيب الطلبات
+           ترتيب حسب رقم الطلب
         */
 
         requests.sort(
@@ -1345,7 +1365,7 @@ async function loadAllExcelFiles(){
 
 
         /*
-           رسالة بسيطة للمستخدم فقط
+           لا نعرض تفاصيل الخطأ للمستخدم
         */
 
         table.innerHTML = `
@@ -1373,7 +1393,47 @@ async function loadAllExcelFiles(){
 
 
 /* =====================================================
-   قيم Unique
+   تحديث البيانات
+===================================================== */
+
+async function refreshData(){
+
+    const button =
+        document.getElementById(
+            "refreshButton"
+        );
+
+
+    button.disabled =
+        true;
+
+
+    button.innerHTML =
+        "⏳ جاري التحديث...";
+
+
+    try{
+
+        await loadAllExcelFiles();
+
+    }
+
+    finally{
+
+        button.disabled =
+            false;
+
+
+        button.innerHTML =
+            "🔄 تحديث البيانات";
+
+    }
+
+}
+
+
+/* =====================================================
+   Unique Sorted
 ===================================================== */
 
 function uniqueSorted(
@@ -1730,7 +1790,7 @@ function populateAllFilters(){
 
 
 /* =====================================================
-   تغيير المحافظة
+   المحافظة
 ===================================================== */
 
 document
@@ -1740,10 +1800,6 @@ document
 .addEventListener(
     "change",
     function(){
-
-        /*
-           تصفير المركز والقرية
-        */
 
         document
         .getElementById(
@@ -1770,7 +1826,7 @@ document
 
 
 /* =====================================================
-   تغيير المركز
+   المركز
 ===================================================== */
 
 document
@@ -1797,7 +1853,7 @@ document
 
 
 /* =====================================================
-   تغيير الشياخة
+   الشياخة
 ===================================================== */
 
 document
@@ -1815,7 +1871,7 @@ document
 
 
 /* =====================================================
-   تغيير الحالة
+   الحالة
 ===================================================== */
 
 document
@@ -1853,7 +1909,7 @@ document
 
 
 /* =====================================================
-   اختيار كارت الحالة
+   فلتر الكروت
 ===================================================== */
 
 function setStatusFilter(
@@ -1861,8 +1917,7 @@ function setStatusFilter(
 ){
 
     const select =
-        document
-        .getElementById(
+        document.getElementById(
             "statusFilter"
         );
 
@@ -1876,6 +1931,7 @@ function setStatusFilter(
 
     }
 
+
     else if(
         filter === "done"
     ){
@@ -1884,6 +1940,7 @@ function setStatusFilter(
             "done";
 
     }
+
 
     else if(
         filter === "pending"
@@ -2030,7 +2087,7 @@ function matchesSearch(
 
 
 /* =====================================================
-   الفلاتر الأساسية
+   الطلبات بعد الفلاتر
 ===================================================== */
 
 function getFilteredRequests(){
@@ -2070,9 +2127,6 @@ function getFilteredRequests(){
     return requests.filter(
         request => {
 
-            /*
-               البحث
-            */
 
             if(
                 !matchesSearch(
@@ -2085,10 +2139,6 @@ function getFilteredRequests(){
             }
 
 
-            /*
-               المحافظة
-            */
-
             if(
                 governorate &&
                 request.governorate !==
@@ -2099,10 +2149,6 @@ function getFilteredRequests(){
 
             }
 
-
-            /*
-               المركز
-            */
 
             if(
                 center &&
@@ -2115,10 +2161,6 @@ function getFilteredRequests(){
             }
 
 
-            /*
-               الشياخة
-            */
-
             if(
                 village &&
                 request.village !==
@@ -2129,10 +2171,6 @@ function getFilteredRequests(){
 
             }
 
-
-            /*
-               الحالة
-            */
 
             if(
                 status === "done" &&
@@ -2165,7 +2203,7 @@ function getFilteredRequests(){
 
 
 /* =====================================================
-   عرض البيانات
+   عرض الطلبات
 ===================================================== */
 
 function renderRequests(){
@@ -2175,7 +2213,7 @@ function renderRequests(){
 
 
     /*
-       تحديث العدادات
+       العدادات حسب نفس الفلاتر
     */
 
     updateCounters(
@@ -2189,10 +2227,6 @@ function renderRequests(){
             "requestsTable"
         );
 
-
-    /*
-       لا توجد نتائج
-    */
 
     if(
         filtered.length === 0
@@ -2218,10 +2252,6 @@ function renderRequests(){
 
     }
 
-
-    /*
-       إنشاء الصفوف
-    */
 
     table.innerHTML =
         filtered
@@ -2322,7 +2352,7 @@ function renderRequests(){
 
 
 /* =====================================================
-   تحديث العدادات
+   العدادات
 ===================================================== */
 
 function updateCounters(
@@ -2430,7 +2460,7 @@ function resetFilters(){
 
 
 /* =====================================================
-   حماية النصوص
+   حماية HTML
 ===================================================== */
 
 function escapeHTML(
@@ -2461,7 +2491,7 @@ function escapeHTML(
 
 
 /* =====================================================
-   تشغيل الموقع
+   تشغيل أول مرة
 ===================================================== */
 
 loadAllExcelFiles();
@@ -2473,16 +2503,25 @@ loadAllExcelFiles();
 </html>
 ```
 
-**مهم جدًا:** داخل GitHub عندك لازم يكون المسار بالضبط:
+### شكل الملفات عندك
 
-`TQNEN → data → ملفات Excel`
+لازم يكون الـRepository بالشكل ده:
 
-وبعد رفع الملف إلى `data`، اعمل **Refresh للموقع**. الكود سيقرأ الملفات الموجودة في المجلد تلقائيًا، ولا يهم اسم الملف.
+```text
+TQNEN
+│
+├── index.html
+│
+└── data
+    │
+    ├── البحيره 25.8.2026.xlsx
+    ├── البحيره 26.8.2026.xlsx
+    ├── شغل 27.8.2026.xlsx
+    └── أي اسم.xlsx
+```
 
-ولو عندك مثلًا:
+**مش محتاج تغير اسم أي Excel.**
 
-`البحيرة 25.8.2026.xlsx`
-`البحيرة 26.8.2026.xlsx`
-`طلبات جديدة.xlsx`
+بعد ما ترفع ملف جديد داخل `data` على GitHub، افتح الموقع واضغط **🔄 تحديث البيانات**.
 
-كلهم هيتقروا.
+> **ملاحظة مهمة جدًا:** لو نفس رقم الطلب موجود في ملفين، النسخة الحالية تعتبر الملف ذو **التاريخ الأحدث في اسم الملف** هو المعتمد. ولو الملفات عندك أحيانًا أسماؤها بدون تاريخ، أقدر أغير المنطق بحيث يعتمد على **وقت رفع الملف الفعلي على GitHub** بدل اسم الملف.
